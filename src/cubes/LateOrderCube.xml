@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Export generator="IRIS" version="26" zv="IRIS for UNIX (Ubuntu Server LTS for x86-64 Containers) 2026.1 (Build 234U)" ts="2026-12-11 15:32:53">
+<Class name="SC.Workbench.Cube.LateOrderCube">
+<Description>
+Sales order</Description>
+<ProcedureBlock>1</ProcedureBlock>
+<Super>%DeepSee.CubeDefinition</Super>
+<TimeChanged>67915,54788.081319078</TimeChanged>
+<TimeCreated>67915,54788.081319078</TimeCreated>
+<DependsOn>SC.Data.SalesOrder</DependsOn>
+
+<XData name="Cube">
+<Description>
+Sales order</Description>
+<XMLNamespace>http://www.intersystems.com/deepsee</XMLNamespace>
+<Data><![CDATA[
+<cube xmlns="http://www.intersystems.com/deepsee" name="LateOrderCube" displayName="Late Order Cube" description="Sales order" disabled="false" abstract="false" sourceClass="SC.Data.SalesOrder" namedFactNums="false" countMeasureName="%COUNT" bucketSize="8" bitmapChunkInMemory="false" precompute="0" disableListingGroups="false" enableSqlRestrict="false">
+  <dimension name="lateStatus" disabled="false" hasAll="false" allCaption="All lateStatus" allDisplayName="lateStatus" type="data" hidden="false" showHierarchies="default">
+    <hierarchy name="H1" disabled="false" hidden="false">
+      <level name="lateStatus" displayName="Late Status" disabled="false" sourceExpression="##class(HolidayRush.Util.SalesOrder).LateStatus(%source.uid,%source.committedDeliveryDate,%source.orderStatus)" list="false" useDisplayValue="true" useAsFilter="true" hidden="false" factNumber="2">
+      </level>
+    </hierarchy>
+  </dimension>
+  <dimension name="late" disabled="false" hasAll="false" allCaption="All late" allDisplayName="late" type="data" hidden="false" showHierarchies="default">
+    <hierarchy name="H1" disabled="false" hidden="false">
+      <level name="late" displayName="Late" disabled="false" sourceExpression="##class(HolidayRush.Util.SalesOrder).IsLate(%source.uid,%source.committedDeliveryDate,%source.orderStatus)" list="false" useDisplayValue="true" useAsFilter="true" hidden="false" factNumber="3">
+      </level>
+    </hierarchy>
+  </dimension>
+  <listing name="SalesOrderListing" disabled="false" listingType="table" fieldList="orderStatus,recordCreatedTime,lastUpdatedTime,requestedShipDate,uid,requestedDeliveryDate,committedShipDate,customerId,committedDeliveryDate,orderPlacedDate,changeOrderDate,customerPoNumber,orderValue,salesOrganization,orderCurrency,salesRegion,dataSource,shipToLocationId,sourceOrderId">
+  </listing>
+</cube>
+]]></Data>
+</XData>
+
+<Parameter name="DOMAIN">
+</Parameter>
+</Class>
+</Export>

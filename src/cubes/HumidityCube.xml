@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Export generator="IRIS" version="26" zv="IRIS for UNIX (Ubuntu Server LTS for x86-64 Containers) 2026.1 (Build 234U)" ts="2026-12-15 05:50:45">
+<Class name="SC.Workbench.Cube.HumidityCube">
+<ProcedureBlock>1</ProcedureBlock>
+<Super>%DeepSee.CubeDefinition</Super>
+<TimeChanged>67919,20750.662264956</TimeChanged>
+<TimeCreated>67919,20750.662264956</TimeCreated>
+<DependsOn>SC.Data.HumidityReading</DependsOn>
+
+<XData name="Cube">
+<XMLNamespace>http://www.intersystems.com/deepsee</XMLNamespace>
+<Data><![CDATA[
+<cube xmlns="http://www.intersystems.com/deepsee" name="HumidityCube" displayName="Humidity Cube" disabled="false" abstract="false" sourceClass="SC.Data.HumidityReading" namedFactNums="false" countMeasureName="%COUNT" bucketSize="8" bitmapChunkInMemory="false" precompute="0" disableListingGroups="false" enableSqlRestrict="false">
+  <dimension name="high" disabled="false" hasAll="false" allCaption="All high" allDisplayName="high" type="data" hidden="false" showHierarchies="default">
+    <hierarchy name="H1" disabled="false" hidden="false">
+      <level name="high" displayName="High" disabled="false" sourceExpression="##class(HolidayRush.Util.Humidity).IsHigh(%source.relativeHumidity)" list="false" useDisplayValue="true" useAsFilter="true" hidden="false" factNumber="2">
+      </level>
+    </hierarchy>
+  </dimension>
+  <dimension name="location" disabled="false" hasAll="false" allCaption="All location" allDisplayName="location" type="data" hidden="false" showHierarchies="default">
+    <hierarchy name="H1" disabled="false" hidden="false">
+      <level name="location" displayName="Location" disabled="false" sourceExpression="%source.locationId" list="false" useDisplayValue="true" useAsFilter="true" hidden="false" factNumber="3">
+      </level>
+    </hierarchy>
+  </dimension>
+  <measure name="relativeHumidity" disabled="false" sourceProperty="relativeHumidity" aggregate="MAX" type="number" hidden="false" searchable="false">
+  </measure>
+  <listing name="HumidityReadingListing" disabled="false" listingType="table" fieldList="locationId,observedAt,relativeHumidity,source,uid,recordCreatedTime,lastUpdatedTime">
+  </listing>
+</cube>
+]]></Data>
+</XData>
+
+<Parameter name="DOMAIN">
+</Parameter>
+</Class>
+</Export>

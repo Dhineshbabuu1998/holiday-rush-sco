@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Export generator="IRIS" version="26" zv="IRIS for UNIX (Ubuntu Server LTS for x86-64 Containers) 2026.1 (Build 234U)" ts="2026-12-11 15:16:58">
+<Class name="SC.Workbench.Cube.SupplierDeliveryCube">
+<ProcedureBlock>1</ProcedureBlock>
+<Super>%DeepSee.CubeDefinition</Super>
+<TimeChanged>67915,41378.942306161</TimeChanged>
+<TimeCreated>67915,39144.21675448</TimeCreated>
+<DependsOn>SC.Data.SupplyShipment</DependsOn>
+
+<XData name="Cube">
+<XMLNamespace>http://www.intersystems.com/deepsee</XMLNamespace>
+<Data><![CDATA[
+<cube xmlns="http://www.intersystems.com/deepsee" name="SupplierDeliveryCube" displayName="Supplier Delivery Cube" disabled="false" abstract="false" sourceClass="SC.Data.SupplyShipment" namedFactNums="false" countMeasureName="%COUNT" bucketSize="8" bitmapChunkInMemory="false" precompute="0" disableListingGroups="false" enableSqlRestrict="false">
+  <dimension name="supplier" displayName="Supplier" disabled="false" hasAll="false" allCaption="All supplier" allDisplayName="supplier" type="data" hidden="false" showHierarchies="default">
+    <hierarchy name="H1" disabled="false" hidden="false">
+      <level name="supplierId" displayName="Supplier ID" disabled="false" sourceExpression="%source.supplierId" list="false" useDisplayValue="true" useAsFilter="true" hidden="false" factNumber="2">
+      </level>
+    </hierarchy>
+  </dimension>
+  <dimension name="outcome" displayName="Delivery Outcome" disabled="false" hasAll="false" allCaption="All outcome" allDisplayName="outcome" type="data" hidden="false" showHierarchies="default">
+    <hierarchy name="H1" disabled="false" hidden="false">
+      <level name="outcome" displayName="Outcome" disabled="false" sourceExpression="##class(HolidayRush.Util.Delivery).Outcome(%source.uid,%source.actualTimeOfArrival)" list="false" useDisplayValue="true" useAsFilter="true" hidden="false" factNumber="3">
+      </level>
+    </hierarchy>
+  </dimension>
+  <dimension name="counted" displayName="Counted" disabled="false" hasAll="false" allCaption="All counted" allDisplayName="counted" type="data" hidden="false" showHierarchies="default">
+    <hierarchy name="H1" disabled="false" hidden="false">
+      <level name="counted" displayName="Counted" disabled="false" sourceExpression="##class(HolidayRush.Util.Delivery).Counted(%source.uid,%source.actualTimeOfArrival)" list="false" useDisplayValue="true" useAsFilter="true" hidden="false" factNumber="4">
+      </level>
+    </hierarchy>
+  </dimension>
+  <measure name="deliveries" displayName="Deliveries" disabled="false" sourceExpression="##class(HolidayRush.Util.Delivery).Counted(%source.uid,%source.actualTimeOfArrival)" aggregate="SUM" type="number" hidden="false" searchable="false">
+  </measure>
+  <measure name="onTime" displayName="On Time" disabled="false" sourceExpression="##class(HolidayRush.Util.Delivery).OnTime(%source.uid,%source.actualTimeOfArrival)" aggregate="SUM" type="number" hidden="false" searchable="false">
+  </measure>
+  <listing name="SupplyShipmentListing" disabled="false" listingType="table" fieldList="requestedTimeOfArrival,committedTimeOfArrival,recordCreatedTime,actualShipDate,lastUpdatedTime,uid,estimatedTimeOfArrival,supplierId,updatedEta,predictedTimeOfArrival,actualTimeOfArrival,carrierId,deliveredDateTime,shipmentCreatedDateTime,recipientName,originLocationId,purchaseOrder,orderCreatedSource,cancelledDateTime,destinationLocationId,latestCoordinate,latestCoordinateTime,inTransitLocation,parentShipmentId,shipperAccountNumber,shipperName,shippingCost,shippingCostCurrency,transportMode,status,substatus,type,weight,weightUom,hoursDelayed,trackStartDateTime,currentStatusCityName,notifyCarrier,freightForwarder,carrierContainer,houseAirwayBill,parcelTrackingNumber,billOfLadingNumber,shipmentCategory,carrierBookingNumber,masterAirWaybillNumber,externalShipmentID,vehicleId,trailerId,vehicleType,emailCopiesOfUpdatesTo,notes,railContainerNumber,trackingServiceProvider,trackingStatus,statusMessage,mobileNumber">
+  </listing>
+</cube>
+]]></Data>
+</XData>
+
+<Parameter name="DOMAIN">
+</Parameter>
+</Class>
+</Export>

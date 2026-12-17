@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Export generator="IRIS" version="26" zv="IRIS for UNIX (Ubuntu Server LTS for x86-64 Containers) 2026.1 (Build 234U)" ts="2026-12-11 15:32:47">
+<Class name="SC.Workbench.Cube.ExpiringInventoryCube">
+<Description>
+Product Inventory</Description>
+<ProcedureBlock>1</ProcedureBlock>
+<Super>%DeepSee.CubeDefinition</Super>
+<TimeChanged>67915,55538.252683733</TimeChanged>
+<TimeCreated>67915,55538.252683733</TimeCreated>
+<DependsOn>SC.Data.ProductInventory</DependsOn>
+
+<XData name="Cube">
+<Description>
+Product Inventory</Description>
+<XMLNamespace>http://www.intersystems.com/deepsee</XMLNamespace>
+<Data><![CDATA[
+<cube xmlns="http://www.intersystems.com/deepsee" name="ExpiringInventoryCube" displayName="Expiring Inventory Cube" description="Product Inventory" disabled="false" abstract="false" sourceClass="SC.Data.ProductInventory" namedFactNums="false" countMeasureName="%COUNT" bucketSize="8" bitmapChunkInMemory="false" precompute="0" disableListingGroups="false" enableSqlRestrict="false">
+  <dimension name="expiry" disabled="false" hasAll="false" allCaption="All expiry" allDisplayName="expiry" type="data" hidden="false" showHierarchies="default">
+    <hierarchy name="H1" disabled="false" hidden="false">
+      <level name="expiry" displayName="Expiry" disabled="false" sourceExpression="##class(HolidayRush.Util.Inventory).ExpiryStatus(%source.expirationDate)" list="false" useDisplayValue="true" useAsFilter="true" hidden="false" factNumber="2">
+      </level>
+    </hierarchy>
+  </dimension>
+  <dimension name="considered" disabled="false" hasAll="false" allCaption="All considered" allDisplayName="considered" type="data" hidden="false" showHierarchies="default">
+    <hierarchy name="H1" disabled="false" hidden="false">
+      <level name="considered" displayName="Considered" disabled="false" sourceExpression="##class(HolidayRush.Util.Inventory).Considered(%source.expirationDate)" list="false" useDisplayValue="true" useAsFilter="true" hidden="false" factNumber="3">
+      </level>
+    </hierarchy>
+  </dimension>
+  <dimension name="product" disabled="false" hasAll="false" allCaption="All product" allDisplayName="product" type="data" hidden="false" showHierarchies="default">
+    <hierarchy name="H1" disabled="false" hidden="false">
+      <level name="product" displayName="Product" disabled="false" sourceExpression="%source.productId" list="false" useDisplayValue="true" useAsFilter="true" hidden="false" factNumber="4">
+      </level>
+    </hierarchy>
+  </dimension>
+  <measure name="quantity" displayName="Quantity" disabled="false" sourceProperty="quantity" aggregate="SUM" type="number" hidden="false" searchable="false">
+  </measure>
+  <listing name="ProductInventoryListing" disabled="false" listingType="table" fieldList="recordCreatedTime,lastUpdatedTime,uid,siteLocationId,productId,locationNumber,lotNumber,quantity,quantityUom,storageDate,expirationDate,status,inventoryType,inventoryClass,inventoryValue,valueCurrency,quantityReserved,quantityReservedUom">
+  </listing>
+</cube>
+]]></Data>
+</XData>
+
+<Parameter name="DOMAIN">
+</Parameter>
+</Class>
+</Export>

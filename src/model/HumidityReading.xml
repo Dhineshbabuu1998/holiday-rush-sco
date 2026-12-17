@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Export generator="IRIS" version="26" zv="IRIS for UNIX (Ubuntu Server LTS for x86-64 Containers) 2026.1 (Build 234U)" ts="2026-12-15 05:55:10">
+<Class name="SC.Data.HumidityReading">
+<Description>
+Hourly relative humidity readings per location (mock weather feed)</Description>
+<ProcedureBlock>0</ProcedureBlock>
+<Super>SC.Core.Data.CustomObjectBase</Super>
+<TimeChanged>67919,16587.942942588</TimeChanged>
+<TimeCreated>67919,16587.692415781</TimeCreated>
+
+<Property name="locationId">
+<Type>%String</Type>
+<Required>1</Required>
+<Parameter name="MAXLEN"/>
+</Property>
+
+<Property name="observedAt">
+<Type>%DateTime</Type>
+<Required>1</Required>
+</Property>
+
+<Property name="relativeHumidity">
+<Type>%Numeric</Type>
+<Required>1</Required>
+</Property>
+
+<Property name="source">
+<Type>%String</Type>
+<Parameter name="MAXLEN"/>
+</Property>
+
+<Storage name="Default">
+<Type>%Storage.Persistent</Type>
+<DataLocation>^SC.Data.HumidityReadingD</DataLocation>
+<DefaultData>HumidityReadingDefaultData</DefaultData>
+<IdLocation>^SC.Data.HumidityReadingD</IdLocation>
+<IndexLocation>^SC.Data.HumidityReadingI</IndexLocation>
+<StreamLocation>^SC.Data.HumidityReadingS</StreamLocation>
+<Data name="HumidityReadingDefaultData">
+<Structure>listnode</Structure>
+<Subscript/>
+<Value name="1">
+<Value>%%CLASSNAME</Value>
+</Value>
+<Value name="2">
+<Value>uid</Value>
+</Value>
+<Value name="3">
+<Value>recordCreatedTime</Value>
+</Value>
+<Value name="4">
+<Value>lastUpdatedTime</Value>
+</Value>
+<Value name="5">
+<Value>locationId</Value>
+</Value>
+<Value name="6">
+<Value>observedAt</Value>
+</Value>
+<Value name="7">
+<Value>relativeHumidity</Value>
+</Value>
+<Value name="8">
+<Value>source</Value>
+</Value>
+</Data>
+</Storage>
+</Class>
+<TableStatsInfo name="SC.Data.HumidityReading.ext">
+  <EndTime>2026-12-15T05:39:21.426025Z</EndTime>
+  <Duration>.035067</Duration>
+  <UserName>irisowner</UserName>
+  <SamplePercent>1</SamplePercent>
+  <ExtentSize>264</ExtentSize>
+  <Fields>
+    <FieldStatsInfo>
+      <Name>ID</Name>
+      <Selectivity>1</Selectivity>
+      <AverageFieldSize>3.03</AverageFieldSize>
+      <Histogram>$lb(.06666666666666666667,1,0,$lb(1,18,36,54,72,90,108,126,144,162,179,196,213,230,247,264),$lb(1,0,0,0,0,0,1,1,1,1,1,0,1,1,1),"")</Histogram>
+      <HasOutlier>false</HasOutlier>
+    </FieldStatsInfo>
+    <FieldStatsInfo>
+      <Name>lastUpdatedTime</Name>
+      <Selectivity>12.5000%</Selectivity>
+      <AverageFieldSize>24.55</AverageFieldSize>
+      <Histogram>$lb(.06666666666666666667,0,0,$lb("2026-12-15 05:39:13.794","2026-12-15 05:39:13.795","2026-12-15 05:39:13.795","2026-12-15 05:39:13.797","2026-12-15 05:39:13.797","2026-12-15 05:39:13.798","2026-12-15 05:39:13.798","2026-12-15 05:39:13.798","2026-12-15 05:39:13.799","2026-12-15 05:39:13.799","2026-12-15 05:39:13.799","2026-12-15 05:39:13.8","2026-12-15 05:39:13.8","2026-12-15 05:39:13.8","2026-12-15 05:39:13.801","2026-12-15 05:39:13.801"),$lb(22,24,22,24,22,24,24,22,24,24,20,22,22,21,24),$lb(842019382,872415232,889192448,0,0,889192448,922746880,0,0,922746880,939524096,0,0,0,0,939524096,956301312,0,0,0,0,926497024,939524096,0,0,0,0,0,808517632,0,0,842019382))</Histogram>
+      <HasOutlier>false</HasOutlier>
+    </FieldStatsInfo>
+    <FieldStatsInfo>
+      <Name>locationId</Name>
+      <Selectivity>0.0001%</Selectivity>
+      <OutlierValue>"LOC-WARE-001"</OutlierValue>
+      <OutlierSelectivity>.999999</OutlierSelectivity>
+      <AverageFieldSize>14</AverageFieldSize>
+      <Histogram>$lb(.06666666666666666667,0,0,$lb(" LOC-WARE-001"," LOC-WARE-001"," LOC-WARE-001"," LOC-WARE-001"," LOC-WARE-001"," LOC-WARE-001"," LOC-WARE-001"," LOC-WARE-001"," LOC-WARE-001"," LOC-WARE-001"," LOC-WARE-001"," LOC-WARE-001"," LOC-WARE-001"," LOC-WARE-001"," LOC-WARE-001"," LOC-WARE-001"),$lb(14,14,14,14,14,14,14,14,14,14,14,14,14,14,14),$lb(541871939,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,541871939))</Histogram>
+      <HasOutlier>true</HasOutlier>
+    </FieldStatsInfo>
+    <FieldStatsInfo>
+      <Name>observedAt</Name>
+      <Selectivity>0.3788%</Selectivity>
+      <AverageFieldSize>21</AverageFieldSize>
+      <Histogram>$lb(.06666666666666666667,0,0,$lb("2026-12-01 00:00:00","2026-12-01 17:00:00","2026-12-02 11:00:00","2026-12-03 05:00:00","2026-12-03 23:00:00","2026-12-04 17:00:00","2026-12-05 11:00:00","2026-12-06 05:00:00","2026-12-06 23:00:00","2026-12-07 17:00:00","2026-12-08 10:00:00","2026-12-09 03:00:00","2026-12-09 20:00:00","2026-12-10 13:00:00","2026-12-11 06:00:00","2026-12-11 23:00:00"),$lb(11,9,9,11,9,9,9,11,9,9,9,11,8,9,11),$lb(842019382,808466992,825702960,824193335,840970545,840970545,857747509,808794672,842218032,857748019,874524983,874524983,891302193,891302193,908079157,808794672,842218032,908079667,924856631,924856631,941633840,941633840,958410803,808663600,842021424,809050162,825237553,807416115,824193078,808860208,842218032,842019382))</Histogram>
+      <HasOutlier>false</HasOutlier>
+    </FieldStatsInfo>
+    <FieldStatsInfo>
+      <Name>recordCreatedTime</Name>
+      <Selectivity>12.5000%</Selectivity>
+      <AverageFieldSize>24.55</AverageFieldSize>
+      <Histogram>$lb(.06666666666666666667,0,0,$lb("2026-12-15 05:39:13.794","2026-12-15 05:39:13.795","2026-12-15 05:39:13.795","2026-12-15 05:39:13.797","2026-12-15 05:39:13.797","2026-12-15 05:39:13.798","2026-12-15 05:39:13.798","2026-12-15 05:39:13.798","2026-12-15 05:39:13.799","2026-12-15 05:39:13.799","2026-12-15 05:39:13.799","2026-12-15 05:39:13.8","2026-12-15 05:39:13.8","2026-12-15 05:39:13.8","2026-12-15 05:39:13.801","2026-12-15 05:39:13.801"),$lb(22,24,22,24,22,24,24,22,24,24,20,22,22,21,24),$lb(842019382,872415232,889192448,0,0,889192448,922746880,0,0,922746880,939524096,0,0,0,0,939524096,956301312,0,0,0,0,926497024,939524096,0,0,0,0,0,808517632,0,0,842019382))</Histogram>
+      <HasOutlier>false</HasOutlier>
+    </FieldStatsInfo>
+    <FieldStatsInfo>
+      <Name>relativeHumidity</Name>
+      <Selectivity>0.6329%</Selectivity>
+      <AverageFieldSize>5</AverageFieldSize>
+      <Histogram>$lb(.06666666666666666667,1,0,$lb(48.5,50.2,51.5,52.5,53.9,55.4,57.4,59.1,60.8,62.9,64.2,65,65.9,70.2,78.4,84.7),$lb(0,1,1,1,1,1,1,0,1,1,1,2,0,1,0),"")</Histogram>
+      <HasOutlier>false</HasOutlier>
+    </FieldStatsInfo>
+    <FieldStatsInfo>
+      <Name>source</Name>
+      <Selectivity>0.0001%</Selectivity>
+      <OutlierValue>"mock-weather"</OutlierValue>
+      <OutlierSelectivity>.999999</OutlierSelectivity>
+      <AverageFieldSize>14</AverageFieldSize>
+      <Histogram>$lb(.06666666666666666667,0,0,$lb(" MOCK-WEATHER"," MOCK-WEATHER"," MOCK-WEATHER"," MOCK-WEATHER"," MOCK-WEATHER"," MOCK-WEATHER"," MOCK-WEATHER"," MOCK-WEATHER"," MOCK-WEATHER"," MOCK-WEATHER"," MOCK-WEATHER"," MOCK-WEATHER"," MOCK-WEATHER"," MOCK-WEATHER"," MOCK-WEATHER"," MOCK-WEATHER"),$lb(14,14,14,14,14,14,14,14,14,14,14,14,14,14,14),$lb(541937475,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,541937475))</Histogram>
+      <HasOutlier>true</HasOutlier>
+    </FieldStatsInfo>
+    <FieldStatsInfo>
+      <Name>uid</Name>
+      <Selectivity>1</Selectivity>
+      <AverageFieldSize>34</AverageFieldSize>
+      <Histogram>$lb(.06666666666666666667,0,0,$lb(" LOC-WARE-001-2026-12-01T00:00:00"," LOC-WARE-001-2026-12-01T17:00:00"," LOC-WARE-001-2026-12-02T11:00:00"," LOC-WARE-001-2026-12-03T05:00:00"," LOC-WARE-001-2026-12-03T23:00:00"," LOC-WARE-001-2026-12-04T17:00:00"," LOC-WARE-001-2026-12-05T11:00:00"," LOC-WARE-001-2026-12-06T05:00:00"," LOC-WARE-001-2026-12-06T23:00:00"," LOC-WARE-001-2026-12-07T17:00:00"," LOC-WARE-001-2026-12-08T10:00:00"," LOC-WARE-001-2026-12-09T03:00:00"," LOC-WARE-001-2026-12-09T20:00:00"," LOC-WARE-001-2026-12-10T13:00:00"," LOC-WARE-001-2026-12-11T06:00:00"," LOC-WARE-001-2026-12-11T23:00:00"),$lb(25,23,23,25,23,23,23,25,23,23,23,25,22,23,25),$lb(541871939,808466992,825702960,827601207,844378417,844378417,861155381,808794672,842218032,861155891,877932855,877932855,894710065,894710065,911487029,808794672,842218032,911487539,928264503,928264503,945041712,945041712,961818675,808663600,842021424,809063474,825250865,810823987,827600950,808860208,842218032,541871939))</Histogram>
+      <HasOutlier>false</HasOutlier>
+    </FieldStatsInfo>
+    <FieldStatsInfo>
+      <Name>x__classname</Name>
+      <Selectivity>0.0001%</Selectivity>
+      <OutlierValue>""</OutlierValue>
+      <OutlierSelectivity>.999999</OutlierSelectivity>
+      <AverageFieldSize>2</AverageFieldSize>
+      <Histogram>$lb(.06666666666666666667,0,16,$lb("-10000000000000000000","-10000000000000000000","-10000000000000000000","-10000000000000000000","-10000000000000000000","-10000000000000000000","-10000000000000000000","-10000000000000000000","-10000000000000000000","-10000000000000000000","-10000000000000000000","-10000000000000000000","-10000000000000000000","-10000000000000000000","-10000000000000000000","-10000000000000000000"),$lb(21,21,21,21,21,21,21,21,21,21,21,21,21,21,21),$lb(758198320,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,758198320))</Histogram>
+      <HasOutlier>true</HasOutlier>
+    </FieldStatsInfo>
+  </Fields>
+  <Maps>
+    <MapStatsInfo>
+      <Name>IDKEY</Name>
+      <BlockCount>24</BlockCount>
+    </MapStatsInfo>
+    <MapStatsInfo>
+      <Name>uidIndex</Name>
+      <BlockCount>4</BlockCount>
+    </MapStatsInfo>
+  </Maps>
+  <StorageInfo>
+    <StorageInfo>
+      <Type>Default Storage</Type>
+      <Name>Default Storage</Name>
+      <Info>1,</Info>
+    </StorageInfo>
+    <StorageInfo>
+      <Type>Field</Type>
+      <Name>ID</Name>
+      <Info>%Library.BigInt,</Info>
+    </StorageInfo>
+    <StorageInfo>
+      <Type>Field</Type>
+      <Name>lastUpdatedTime</Name>
+      <Info>%Library.DateTime,</Info>
+    </StorageInfo>
+    <StorageInfo>
+      <Type>Field</Type>
+      <Name>locationId</Name>
+      <Info>%Library.String,SU</Info>
+    </StorageInfo>
+    <StorageInfo>
+      <Type>Field</Type>
+      <Name>observedAt</Name>
+      <Info>%Library.DateTime,</Info>
+    </StorageInfo>
+    <StorageInfo>
+      <Type>Field</Type>
+      <Name>recordCreatedTime</Name>
+      <Info>%Library.DateTime,</Info>
+    </StorageInfo>
+    <StorageInfo>
+      <Type>Field</Type>
+      <Name>relativeHumidity</Name>
+      <Info>%Library.Numeric,</Info>
+    </StorageInfo>
+    <StorageInfo>
+      <Type>Field</Type>
+      <Name>source</Name>
+      <Info>%Library.String,SU</Info>
+    </StorageInfo>
+    <StorageInfo>
+      <Type>Field</Type>
+      <Name>uid</Name>
+      <Info>%Library.String,SU</Info>
+    </StorageInfo>
+    <StorageInfo>
+      <Type>Field</Type>
+      <Name>x__classname</Name>
+      <Info>%Library.RawString,</Info>
+    </StorageInfo>
+    <StorageInfo>
+      <Type>Map</Type>
+      <Name>IDKEY</Name>
+      <Info>^SC.Data.HumidityReadingD,I</Info>
+    </StorageInfo>
+    <StorageInfo>
+      <Type>Map</Type>
+      <Name>uidIndex</Name>
+      <Info>^SC.Data.HumidityReadingI,I,uid</Info>
+    </StorageInfo>
+  </StorageInfo>
+</TableStatsInfo>
+</Export>
