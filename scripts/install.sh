@@ -20,11 +20,12 @@ if [ ! -d .cache/contest-data ]; then
 fi
 
 echo "== Copying files into the container"
-docker exec "$SCO_CONTAINER" rm -rf /tmp/dataset /tmp/hr /tmp/humidity.csv
-docker exec "$SCO_CONTAINER" mkdir -p /tmp/hr
+docker exec -u root "$SCO_CONTAINER" rm -rf /tmp/dataset /tmp/hr /tmp/humidity.csv
+docker exec -u root "$SCO_CONTAINER" mkdir -p /tmp/hr
 docker cp .cache/contest-data/dataset "$SCO_CONTAINER:/tmp/dataset"
 docker cp src "$SCO_CONTAINER:/tmp/hr/"
 docker cp data/humidity_LOC-WARE-001.csv "$SCO_CONTAINER:/tmp/humidity.csv"
+docker exec -u root "$SCO_CONTAINER" chmod -R a+rX /tmp/dataset /tmp/hr /tmp/humidity.csv
 docker exec "$SCO_CONTAINER" ls /tmp/hr/src/HolidayRush/Install.cls || { echo "Copy failed: Install.cls not found in the container"; exit 1; }
 
 echo "== Running the installer inside SCO"
@@ -36,9 +37,11 @@ EOF
 
 echo "== Creating the Business KPIs"
 for f in src/kpis/*.json; do
-  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 60 -u "$SCO_USER:$SCO_PASSWORD" -X POST \
-    -H 'Content-Type: application/json' --data-binary "@$f" "$SCO_URL/api/SC/scbi/v1/kpi/definitions") || code="curl error $?"
+  resp=$(curl -s --max-time 60 -w '\n%{http_code}' -u "$SCO_USER:$SCO_PASSWORD" -X POST \
+    -H 'Content-Type: application/json' --data-binary "@$f" "$SCO_URL/api/SC/scbi/v1/kpi/definitions") || resp=$'\ncurl error'
+  code=$(printf '%s' "$resp" | tail -n 1)
   echo "$(basename "$f" .json): HTTP $code"
+  if [ "$code" != "200" ]; then printf '%s\n' "$resp" | head -c 300; echo; fi
 done
 
 echo "== Checks (expected: on-time about 83, late orders 1035, revenue 361968.39, 35 humidity issues)"

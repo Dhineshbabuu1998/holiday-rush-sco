@@ -3,10 +3,24 @@ Class HolidayRush.Install
 
 ClassMethod Run() As %Status
 {
+    new $namespace
     set base = "/tmp/hr/src/"
 
+    write "== 0/5 Default users (a fresh Community Edition has expired passwords)",!
+    set $namespace = "%SYS"
+    do ##class(Security.Users).UnExpireUserPasswords("*")
+    set $namespace = "SC"
+
     write "== 1/5 Contest dataset",!
-    do ##class(SC.Core.Util.DataLoader).LoadData("/tmp/dataset/")
+    set rs = ##class(%SQL.Statement).%ExecDirect(, "SELECT COUNT(*) FROM SC_Data.PurchaseOrder")
+    do rs.%Next()
+    set n = rs.%GetData(1)
+    if n > 0 {
+        write "already loaded (", n, " purchase orders), skipping",!
+    } else {
+        do ##class(SC.Core.Util.DataLoader).LoadData("/tmp/dataset/")
+        write !
+    }
 
     write "== 2/5 Classes and humidity object",!
     set list = $listbuild("HolidayRush/Util/Delivery.cls","HolidayRush/Util/SalesOrder.cls","HolidayRush/Util/Inventory.cls","HolidayRush/Util/Humidity.cls","HolidayRush/API/Lot.cls","model/HumidityReading.xml")
@@ -31,7 +45,6 @@ ClassMethod Run() As %Status
     }
 
     write "== 5/5 REST application",!
-    new $namespace
     set $namespace = "%SYS"
     kill p
     set p("NameSpace") = "SC", p("DispatchClass") = "HolidayRush.API.Lot", p("Enabled") = 1, p("AutheEnabled") = 32
