@@ -11,7 +11,7 @@ Built for the InterSystems Programming Contest: Holiday Rush Supply Chain.
 | Late suppliers | **Supplier On-Time Delivery %** KPI, broken down by supplier, with yellow below 90% and red below 80% | 83% overall (1381 of 1667 deliveries). SUP-0005 (59.6%) and SUP-0002 (63.7%) are the problem suppliers |
 | Expiring stock | **Next-expiring-lot API**, plus **% inventory expiring within 21 days** and **% already expired** KPIs | 49.8% of stock quantity expires within 21 days, 4.1% has already expired |
 | Humidity | **Humidity KPI** that raises an SCO **issue** for every hourly reading at or above 70% | 35 issues for the Dec 8-10 storm |
-| One screen | **Dashboard** with five tiles | See below |
+| One screen | **Dashboard** with five KPI tiles (each split by a breakdown) and a stock table | See below |
 | Late orders | **Late Sales Orders** KPI | 1,035 orders (946 delivered after the committed date, 89 open past due) |
 | Revenue | **Revenue by Product** KPI | 361,968.39 |
 
@@ -33,7 +33,7 @@ Built for the InterSystems Programming Contest: Holiday Rush Supply Chain.
    ./setup.sh
    ```
 
-   Wait until `docker ps` shows the SCO container (`sco-ce-setup-sco-1`) as `(healthy)`.
+   Wait until `docker ps` shows the SCO container (`sco-ce-setup-sco-1`) as `(healthy)`. Don't open the Workbench yet (see the note in step 2).
 
 2. Install this project on top of it:
 
@@ -42,6 +42,8 @@ Built for the InterSystems Programming Contest: Holiday Rush Supply Chain.
    cd holiday-rush-sco
    ./scripts/install.sh
    ```
+
+   A fresh Community Edition starts with expired passwords, so if you open the Workbench (http://localhost:3000) before this step it shows **"SCO rejected the credentials"**. That is expected. `install.sh` clears the expiry as its first action, after which you click **Retry** in the Workbench. No restart is needed.
 
 3. Check the output. At the end the script prints the live KPI values. You should see:
 
@@ -70,15 +72,19 @@ Defaults you can override with environment variables: `SCO_CONTAINER` (`sco-ce-s
 
 ### Dashboard tiles
 
-The Workbench stores the dashboard layout in its own storage, not in SCO, and the installer does not create it. If **Dashboard** is empty after the install, open it in the Workbench, click **+ Add tile**, choose **KPI**, and add:
+The Workbench keeps the dashboard in its own storage, not in SCO, and the installer does not create it. Open **Dashboard** in the Workbench (http://localhost:3000); it can take a second or two to load. If it is empty, click **+ Add tile**, choose **KPI**, pick the KPI, set **Break down by** to the dimension below (the only option besides "single value"), and click **Save**:
 
-| KPI to select | Suggested title |
-|---|---|
-| Supplier On-Time Delivery % | Supplier On-Time % |
-| Late Sales Orders | Late Sales Orders |
-| % Inventory Expiring Within 21 Days | Stock Expiring in 21 Days |
-| % Inventory Already Expired | Stock Already Expired |
-| Revenue by Product | Revenue by Product |
+| KPI to select | Break down by | Tile it creates |
+|---|---|---|
+| Supplier On-Time Delivery % | Supplier ID | Supplier On Time Delivery by Supplier ID |
+| Late Sales Orders | Late Status | Late Sales Orders by Late Status |
+| % Inventory Expiring Within 21 Days | Product | Expiring Inventory Pct by Product |
+| % Inventory Already Expired | Product | Expired Inventory Pct by Product |
+| Revenue by Product | Product Name | Revenue By Product by Product Name |
+
+Then add a sixth tile: **+ Add tile**, choose **Table**, and select **Product Inventory**. It lists the stock lots with their expiry dates, so Sam can see the oldest stock next to the expiry KPIs.
+
+**Why the installer does not create the dashboard:** the Workbench stores the dashboard, together with its other settings, in a single SQLite database file (`workbench.sqlite`) inside a Docker volume, and that file is written to continuously. Copying a live database file from one machine into another can corrupt it and stop the Workbench from starting, so the installer leaves it alone. [docs/dashboard.png](docs/dashboard.png) shows the finished result.
 
 ## How each task works
 
@@ -137,7 +143,7 @@ Code: `src/HolidayRush/API/Lot.cls`.
 
 ### 4. Warehouse dashboard
 
-Five tiles, all on the Workbench Dashboard:
+Six tiles on the Workbench Dashboard: five KPI tiles, each split by a breakdown so Sam sees where the problem is (by supplier, by late status, by product), plus a table of the stock lots:
 
 | Tile | KPI | Rule |
 |---|---|---|
@@ -165,7 +171,7 @@ Cubes behind them: `LateOrderCube`, `ExpiringInventoryCube`, plus SCO's built-in
 * The Data Integration wizard can build the mapping, but its Deploy needs AWS Bedrock credentials, so data is loaded with `LOAD DATA`.
 * SCO raises one issue per high reading, not one per storm.
 * In SCO 2026.1 a `GROUP BY` on the `orderStatus` / `status` columns of `SalesOrder` and `SalesShipment` fails to compile (a known SCO bug), so the project doesn't use that query form.
-* The dashboard layout isn't created by the installer (see Dashboard tiles).
+* The dashboard layout isn't created by the installer. The Workbench keeps it in a live SQLite database that is not safe to copy between machines, so the tiles are added by hand (see Dashboard tiles).
 
 ## Repository layout
 
