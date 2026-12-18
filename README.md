@@ -189,10 +189,6 @@ src/sql/supplier_on_time.sql    plain SQL version of the Task 1 rule
 docs/                           screenshots
 ```
 
-## Demo
-
-<VIDEO LINK, or remove this section if you rely on the written walkthrough above>
-
 ## License
 
 MIT
