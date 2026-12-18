@@ -1,4 +1,4 @@
-# Holiday Rush for CrunchCo
+# CrunchCo Warehouse Watch
 
 **TL;DR:** A one-command add-on for the InterSystems Supply Chain Orchestrator (SCO) Community Edition that gives CrunchCo's warehouse manager Sam four things for the holiday rush: a **supplier on-time delivery KPI**, a **next-expiring-lot REST API**, **humidity alerts that raise SCO issues**, and a **warehouse dashboard** with the KPIs Sam cares about. Everything is built on SCO features (Analytics Cubes, Business KPIs, Issue Management, Data Model, IRIS REST). Install: run the contest's `./setup.sh`, then `./scripts/install.sh` from this repo. About 10 minutes.
 
