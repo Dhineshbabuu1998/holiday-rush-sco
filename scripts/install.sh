@@ -49,3 +49,6 @@ for k in SupplierOnTimeDelivery LateSalesOrders RevenueByProduct HighHumidityRea
   echo "$k: $(curl -s --max-time 60 -u "$SCO_USER:$SCO_PASSWORD" "$SCO_URL/api/SC/scbi/v1/kpi/values/$k" | head -c 200)"
 done
 echo "Next lot for PART004: $(curl -s --max-time 60 -u "$SCO_USER:$SCO_PASSWORD" "$SCO_URL/api/SC/holidayrush/v1/lots/next?item=PART004" | head -c 300)"
+
+echo ""
+echo "Next: open http://localhost:3000, go to Dashboard and add the five KPI tiles (see 'Dashboard tiles' in README.md)."
